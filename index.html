@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Escape Timer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  background: radial-gradient(circle, #111 0%, #000 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+#timer {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 140px;
+  color: #ff2a2a;
+  text-shadow:
+    0 0 10px #ff0000,
+    0 0 20px #ff0000,
+    0 0 40px #ff0000;
+}
+
+</style>
+</head>
+<body>
+
+<div id="timer">60:00</div>
+
+<audio id="alarm">
+  <source src="https://www.soundjay.com/buttons/beep-07.wav">
+</audio>
+
+<script>
+let time = 3600;
+let speed = 1;
+let paused = false;
+
+function format(t) {
+  let m = Math.floor(t / 60);
+  let s = t % 60;
+  return `${m}:${s.toString().padStart(2, '0')}`;
+}
+
+window.addEventListener("message", (e) => {
+  if (e.data.time !== undefined) time = e.data.time;
+  if (e.data.speed !== undefined) speed = e.data.speed;
+  if (e.data.paused !== undefined) paused = e.data.paused;
+});
+
+setInterval(() => {
+  if (!paused && time > 0) {
+    time -= speed;
+    if (time <= 0) {
+      time = 0;
+      document.getElementById("alarm").play();
+    }
+  }
+  document.getElementById("timer").innerText = format(time);
+}, 1000);
+</script>
+
+</body>
+</html>
