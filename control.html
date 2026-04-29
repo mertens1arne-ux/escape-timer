@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Escape Control</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #111;
+  color: white;
+  text-align: center;
+  padding-top: 50px;
+}
+
+h1 {
+  color: #ff2a2a;
+}
+
+input {
+  padding: 10px;
+  font-size: 18px;
+  width: 150px;
+  text-align: center;
+}
+
+button {
+  margin: 10px;
+  padding: 15px 25px;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  background: #222;
+  color: white;
+  box-shadow: 0 0 10px #000;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #ff2a2a;
+  box-shadow: 0 0 20px #ff0000;
+}
+
+</style>
+</head>
+<body>
+
+<h1>🎮 Escape Room Control</h1>
+
+<input type="number" id="timeInput" value="3600">
+<br>
+
+<button onclick="setTime()">⏱ Zet Tijd</button>
+<br>
+
+<button onclick="setSpeed(1)">Normaal</button>
+<button onclick="setSpeed(2)">x2</button>
+<button onclick="setSpeed(5)">x5</button>
+<br>
+
+<button onclick="pause()">⏸ Pauze</button>
+<button onclick="resume()">▶ Start</button>
+
+<script>
+let timerWindow = window.open("index.html", "_blank");
+
+let currentTime = 3600;
+let currentSpeed = 1;
+let paused = false;
+
+function send() {
+  timerWindow.postMessage({
+    time: currentTime,
+    speed: currentSpeed,
+    paused: paused
+  }, "*");
+}
+
+function setTime() {
+  currentTime = parseInt(document.getElementById("timeInput").value);
+  send();
+}
+
+function setSpeed(s) {
+  currentSpeed = s;
+  send();
+}
+
+function pause() {
+  paused = true;
+  send();
+}
+
+function resume() {
+  paused = false;
+  send();
+}
+</script>
+
+</body>
+</html>
